@@ -1,76 +1,105 @@
-# MOPO Global Warehouse & Serialized Inventory Draft Standard Operating Procedure (SOP)
+﻿# MOPO GLOBAL WAREHOUSE, IMPORT & SERIALIZED INVENTORY DRAFT SOP
+**Document ID:** MOPO-SOP-LOG-001 (DRAFT)  
+**Scope:** Regional Central Warehouses (`NG-WH`, `DRC-WH`, `LR-WH`, `SL-WH`), Field Swap Hubs, Quarantine/Discharge Bays & China Import Operations (`MPCN`)  
+**Systems & Governance:** Odoo 19 ERP (Enterprise), MPCN Direct Import Portal, MOPO Field App, Finance Month-End Close  
 
-| Document Owner: Head of Logistics & Inventory | System of Record: Odoo 19 (Inventory, Purchase & Landed Costs) | Applicable Facilities: Regional Central Warehouses (NG-WH, DRC-WH, LR-WH, SL-WH), Field Swap Hubs & Refurbishment | Cross-Functional: Logistics & Inventory • Finance • Technical Operations • Commercial |
-| :--- | :--- | :--- | :--- |
+---
 
-## 1. Standardized Facility Layout & Zoning
-Every regional facility must be physically demarcated with floor tape and overhead signage into five mandatory zones matching Odoo's location hierarchy:
-* **Zone A - Inbound Quarantine & QA Bay (Receiving):** Staging area for arriving China containers and local vendor deliveries prior to serial verification and QC sign-off.
-* **Zone B - High-Security Serialized Vault (Stock):** Restricted-access racking for the high-value units like MOPO50, MOPOMax, Swap Chargers, and Solar Hub Kits, organized by SKU family and FEFO/ FIFO sequence.
-* **Zone C - Hub Replenishment Staging (Outbound Dispatch):** Pre-kitted pallets staged by Swap Hub route and scheduled dispatch day (Monday–Friday).
-* **Zone D - Refurbishment & Faulty Quarantine (Refurbishment & Faulty):** Physically isolated, fire-rated containment zone for RMA returns awaiting cell testing, BMS repair, or safe disposal.
-* **Zone E - Consumables & Packaging (MRO / Spares):** Binned storage for low-value units like cables, fuses, connectors, and barcode labels governed by Min/ Max reorder points.
+## 1. Purpose & Operational Scope
+This Standard Operating Procedure (SOP) establishes a single, auditable global operating standard across all MOPO African markets (**Nigeria, Democratic Republic of Congo, Liberia, and Sierra Leone**). It governs physical warehouse zoning, barcode/QR serialisation, receiving QA, lithium-ion battery storage and safe discharge/recycling, cycle counting, direct import corridor governance with **MPCN (China)**, Segregation of Duties, physical/transit security, and month-end financial reconciliation.
 
-## 2. Barcode & QR Labelling Standard
-* **Asset-Level Serial Labels:** Every battery, charger, and hub kit must carry a tamper-evident, weather-resistant QR/Code-128 barcode label matching its unique Odoo serial format ([COUNTRY]-[SKU]-[SEQ], e.g., NG-M50-001, DRC-HUB-003).
-* **Bin & Location Barcodes:** Every warehouse aisle, rack, and Swap Hub shelf must display a scannable Odoo location barcode to eliminate manual location entry errors during transfers.
+---
 
-## 3. Inbound Receiving & Quality Assurance Protocol
-1. **48-Hour Dock-to-Stock SLA:** All arriving containers must be unstuffed, physically counted, voltage-checked, and validated in Odoo within 48 hours of port arrival.
-2. **Three-Way Match:** Warehouse leads must reconcile the Commercial Invoice / Packing List, Physical Serial Scan, and Odoo Purchase Order before clicking Validate.
-3. **Damaged-in-Transit Quarantine:** Any unit failing initial open-circuit voltage or casing inspection is immediately transferred to Refurbishment & Faulty and logged on a Supplier Claim Report.
+## 2. Standardized 5-Zone Warehouse Layout & Odoo Digital Twin
+Every Regional Central Warehouse must maintain five clearly demarcated physical zones mapped 1:1 to Odoo 19 internal locations:
 
-## 4. Storage, Battery Health & Shelf-Life Controls
-* **180-Day Lithium Shelf-Life Rule:** Unused MOPO50 and MOPOMax batteries in Central Warehouses must not sit static beyond 180 days.
-* **90-Day Maintenance Top-Up:** Warehouse technicians must execute a scheduled state-of-charge (SoC) inspection and balance-charge every 90 days for static stock, logging the check in Odoo lot notes.
-* **Environmental & Fire Safety:** Batteries stored on non-conductive pallets/ racking with dry-powder/ Class-D fire suppression, ventilated aisles, and strict separation of healthy vs. damaged lithium cells.
+| Physical Zone | Odoo 19 Location | Purpose & Access Rules |
+| :--- | :--- | :--- |
+| **Zone A — Inbound Quarantine & QA Bay** | `[WH]/Input` | Uninspected containers arriving from ports sit here until serial numbers and voltage/health QA pass within 48 hours. |
+| **Zone B — High-Security Serialized Vault** | `[WH]/Stock` | Restricted-access storage for QA-approved `MOPO50`, `MOPOMax`, `Swap Chargers`, and `Solar Hub Kits` governed by FIFO/FEFO. |
+| **Zone C — Hub Replenishment Staging** | `[WH]/Output` | Pre-kitted pallets staged by Monday–Friday last-mile dispatch route awaiting driver waybill sign-off. |
+| **Zone D — Fire-Rated Battery Quarantine & Discharge Bay** | `[WH]/Refurbishment & Faulty` | Isolated, fire-rated bay for damaged/faulty packs returned from Swap Hubs; strictly segregated from healthy stock. |
+| **Zone E — Consumables & MRO Spares** | `[WH]/Stock/Zone-E-MRO-Spares` | Bulk-tracked non-serialized items (tamper-evident QR labels, connectors, fuses, PPE, packaging) governed by Min/Max rules. |
 
-## 5. Cycle Counting, Year-End Audit Cut-Off & Shrinkage Governance
-* **Weekly Swap Hub Cycle Counts:** Hub supervisors perform a 100% serial scan every Friday close, reconciled against Odoo Stock by Location.
-* **Monthly Regional Wall-to-Wall Audit:** Central Warehouse teams conduct a full physical count on the last working day of each month to support Finance month-end close.
-* **Formal Year-End Audit Cut-Off Protocol:** Co-designed with Finance and external auditors:
-  * **Transaction Freeze Window:** All physical dispatches and Odoo transfers pause during the scheduled year-end stocktake window.
-  * **In-Transit & Agent Consignment Reconciliation:** All goods in transit between ports, central warehouses, and field agents are verified via signed waybills and serial logs before count closure.
-  * **Blind Second-Count Recount Rule:** Any initial count variance triggers an immediate blind second recount by an independent supervisor before logging an adjustment.
-  * **Zero-Tolerance Variance Escalation:** Any discrepancy (> 0 units) requires a documented root-cause investigation within 24 hours and Finance sign-off before posting an Odoo Inventory Adjustment.
+---
 
-## 6. End-to-End Serialisation, Milk-Run Backhaul & RMA Redeployment
-* **Mandatory Unique Serial Tracking:** No serialized hardware SKU may move between locations without scanning its exact Lot/Serial Number in Odoo.
-* **Milk-Run Backhaul Rule:** Every outbound last-mile replenishment vehicle delivering healthy batteries to a Swap Hub must backhaul all tagged RMA faulty units and empty crates on the return trip (zero empty-mile waste).
-* **Value-Based RMA Triage Priority:** Refurbished units passing QA load-testing are re-classified back into Central Warehouse stock and routed first to highest-swap-velocity / lowest-buffer hubs before drawing down newly imported inventory.
+## 3. Unique Serialisation & Tamper-Evident Labelling
+* **Mandatory Unique Serial Format:** Every battery, swap charger, and solar hub kit must carry a scannable barcode/QR label following `[COUNTRY]-[SKU]-[SEQ]` (e.g., `DRC-M50-001`, `NG-MAX-014`).
+* **Tamper-Evident Seals:** Apply tamper-evident security labels across battery enclosures before release to Swap Hubs. Any unit returning with broken seals or removed QR labels triggers an immediate exception log.
+* **Odoo System Enforcement:** Zero stock movements may occur in Odoo without scanning the exact serial number. Field agents operate offline via the **MOPO App** and must complete end-of-shift syncs daily before hub closing.
 
-## 7. Odoo Record-Keeping & Month-End Finance Reconciliation
-* **Same-Day Transaction Posting:** All hub replenishments, last-mile agent deployments, and RMA returns must be validated in Odoo on the same calendar day of physical movement, with no paper backlogs.
-* **Landed-Cost Capitalization:** Freight, port clearing, and customs duty invoices are attached directly onto Odoo Receipts (Landed Costs) so balance-sheet inventory reflects true landed asset value.
-* **30-Day RMA Impairment Provisioning:** Any faulty unit remaining in Refurbishment & Faulty beyond 30 days (or failing QA cell testing) is flagged on the month-end Finance report for impairment/ scrap provisioning.
-* **Month-End Close Package (Business Day +2):** Logistics delivers an automated Python/ Odoo reconciliation pack (Available Stock, In-Transit, RMA Pool and Cycle Count Shrinkage) to Finance by Business Day 2 of each month.
+---
+
+## 4. Inbound Receiving & 48-Hour Dock-to-Stock QA
+* **48-Hour SLA:** All arriving containers and inter-warehouse transfers must be unloaded into **Zone A**, physically inspected, voltage-tested, serial-scanned, and validated in Odoo within **48 hours** of arrival.
+* **Three-Way Match:** Warehouse Supervisors must match the **MPCN Commercial Invoice / Packing List**, **Signed Waybill / Tally Sheet**, and **Odoo Receipt** before moving stock into **Zone B (`Stock`)**.
+* **Short-Shipments & Transit Damage:** Any missing or damaged unit at unloading must be photographed, documented on the carrier delivery note, and reported to Logistics and Finance within **24 hours** for supplier/marine insurance claims.
+
+---
+
+## 5. Lithium-Ion Shelf-Life, Storage & Cycle Count Controls
+* **180-Day Shelf-Life Limit & 90-Day Balance Charging:** Static lithium-ion batteries must not sit unissued beyond **180 days**. Any battery stored in **Zone B** for **90 days** must undergo a logged balance-charge cycle in **Zone A/D**.
+* **Weekly & Monthly Physical Counts:**
+  * **Every Friday:** Blind physical serial counts across all Field Swap Hubs and Central Warehouses, reconciled in Odoo by **Monday noon**.
+  * **Month-End (30th):** Wall-to-wall physical count across all 4 countries.
+* **Formal Year-End Audit Cut-Off Protocol:**
+  * **Transaction Freeze:** All non-emergency warehouse transfers freeze during the scheduled year-end count window.
+  * **Goods-in-Transit (GIT) & Agent Consignment:** Inter-warehouse trucks sit in Odoo's virtual `In-Transit` location verified by signed waybills; sea shipments are cut off strictly by Bill of Lading Incoterms (`FOB` vs. `CIF`).
+  * **Blind Second-Count Recounts:** Any variance >0 units triggers an immediate blind second count by an independent verifier before posting.
+
+---
+
+## 6. Reverse Logistics, Safe Battery Discharge & Certified Recycling
+Because lithium-ion battery safety regulations and **China OEM (MPCN)** technical standards strictly restrict heavy cell-level repairs in African field locations, reverse logistics follows a safety-first triage workflow:
+
+* **Milk-Run Backhaul Rule:** Every outbound Monday–Friday replenishment truck delivering healthy batteries to Field Swap Hubs **must backhaul** all tagged faulty/damaged packs on the return trip (zero empty-mile waste).
+* **Safe Quarantine & Controlled Discharge (Zone D):**
+  * Upon arrival at the Central Warehouse, faulty packs are scanned into **Zone D (`Refurbishment & Faulty`)** inside fire-rated containment.
+  * Local technicians are strictly limited to **external diagnostics, firmware resets, and non-cell mechanical swaps** (external cables, connectors, labels).
+  * Damaged or compromised packs failing safety triage undergo **controlled cell discharging/draining** to render them electrically inert and prevent thermal runaway.
+* **Certified Recycling & OEM Warranty Recovery:**
+  * Inert, non-recoverable battery packs are transferred to **certified local e-waste/battery recycling partners** with official destruction/recycling certificates logged in Odoo.
+  * Manufacturing defects within warranty are documented with serial photos and diagnostic logs for **MPCN OEM warranty replacement credits**.
+
+---
+
+## 7. Month-End Finance Close & Valuation Governance
+* **Business Day +2 Reporting:** Day 1 of each month is dedicated to final Odoo reconciliation and posting all freight, clearing, and duty bills via **Odoo Landed Costs** so Finance receives a 100% reconciled valuation report by **Business Day +2**.
+* **AVCO Integrity:** All freight, marine insurance, port duties, and inland haulage bills must be attached to Odoo `Receipts` prior to close so Balance Sheet asset values reflect true landed cost.
+* **>30-Day Quarantine Impairment Review:** Any unit remaining in **Zone D (`Refurbishment & Faulty`)** beyond **30 days** is flagged automatically on the close schedule for Finance impairment/recycling provisioning.
+
+---
 
 ## 8. Segregation of Duties (SoD) & Tiered Approval Matrix
-To prevent internal collusion, unauthorized write-offs or silent record manipulation in Odoo:
-* **Strict Role Separation:** Warehouse storekeepers and hub supervisors who physically receive, move, or dispatch stock do not have system permissions to validate Inventory Adjustments or Scrap orders in Odoo. Only Inventory Control and Finance hold adjustment validation rights.
-* **Structured CAPA (Corrective & Preventive Action) Loop:** Every stock variance is classified into one of three mandatory root-cause categories; (1) Process / Odoo Posting Error, (2) Transit / Handling Damage or (3) Theft / Tampering with a documented Corrective & Preventive Action (CAPA) implemented before closing the ticket.
+* **System Role Separation:** Warehouse Storekeepers and Field Agents have Odoo permissions strictly limited to barcode scanning and executing approved transfers—they **cannot** validate `Inventory Adjustments` or `Scrap` orders.
+* **48-Hour Variance Investigation & CAPA:** Every missing or tampered serial undergoes a mandatory **48-hour root-cause investigation** categorized into: *(1) Process / Odoo Posting Error*, *(2) Transit / Handling Damage*, or *(3) Theft / Tampering*. Unresolved losses escalate to Finance, Insurance claims, and HR disciplinary procedures.
 
-| Variance / Write-Off Tier (USD) | Root-Cause Requirement | Mandatory Approvers |
+| Adjustment / Write-Off Value (USD) | Required Root-Cause Evidence | Mandatory Approvers |
 | :--- | :--- | :--- |
-| Tier 1: $0 (Posting / Scan Error) | Same-day serial audit & Odoo log review | Country Inventory Lead |
-| Tier 2: $1 - $250 USD | 24-hour CAPA report + CCTV/seal check | Country Inventory Lead + Regional Finance Controller |
-| Tier 3: > $250 USD or Suspected Tampering / Theft | Full investigation + police/insurance report | Head of Logistics & Inventory + CFO |
+| **$1 – $250** | Signed count sheet + 48-hr investigation log + security check | Regional Inventory Lead **+** Country Finance Controller |
+| **> $250 (or Suspected Tampering/Theft)** | Formal CAPA report + CCTV/seal audit + police/insurance filing | Head of Logistics & Inventory **+** Chief Financial Officer (CFO) |
+
+---
 
 ## 9. Physical Security, Secure Transit & Insurance Governance
-* **Biometric / Badge Vault Access:** Serialized vaults (Zone B) require individual badge/ biometric entry logs and dual-custody key/ code control outside operating hours.
-* **24/7 HD CCTV Coverage:** Continuous camera monitoring covering all loading bays, serialized vaults, and RMA cages, with 90 - 180 days of cloud/ NVR backup retention audited monthly.
-* **Secure Inland Transport:** All container hauls and inter-hub transfers use vetted 3PL carriers equipped with live GPS tracking, tamper-evident numbered container/truck seals (recorded on dispatch waybills and verified at arrival), and vetted security escorts on high-risk corridors.
-* **Marine & Goods-in-Transit (GIT) Insurance:** All international sea/air/road shipments must maintain active Marine/GIT insurance coverage. Any transit seal break or damage must be photographed and filed with insurers within 24 hours.
+* **Facility Access & CCTV:** Restricted badge/biometric access and visitor logs for **Zone B** vaults; 24/7 HD CCTV covering loading bays, serialized vaults, and **Zone D** discharge cages with minimum **60–90 day** video retention.
+* **Inland Haulage Security:** Contracted 3PL trucks must carry GPS tracking and numbered tamper-evident container/door seals verified at dispatch and arrival; high-value DRC/Nigeria corridors require vetted escorts and strict axle-weight compliance prior to weighbridges.
+* **Marine & Goods-in-Transit (GIT) Insurance:** Active cargo insurance from China port loading through inland delivery; any transit accident or seal breach must be notified to the insurer within **24 hours**.
 
-## 10. Import Customs Clearance, Install-Site Surplus & Capacity Gatekeeping
-* **Pre-Arrival Customs & 3PL SLAs:** Clearing agents must submit regulatory pre-clearance filings (e.g., Form M / SONCAP in Nigeria, BESC / FERI in DRC, and renewable-energy duty exemptions) 7–10 days prior to vessel ETA to prevent port demurrage. 3PL haulers are governed by quarterly KPI scorecards (on-time delivery, zero damage, and seal integrity).
-* **Destination Capacity Gatekeeping & JIT Arrival Window:** Before releasing shipments, Logistics verifies physical warehouse floor space, racking capacity, and charging power readiness. Regional FCL containers are consolidated to arrive 14 - 21 days prior to Need-By Date - protecting customs clearance buffers without eroding the 180-day battery shelf life.
-* **Install-Site Surplus Return Loop (48-Hour Rule):** Unused installation materials (cables, brackets, uncommissioned chargers) must be returned from new hub install sites to the regional Central Warehouse and scanned back into Odoo within 48 hours of site commissioning.
-* **Scalable Team Expansion & 20-Point Monthly Compliance Audit:** New country launches deploy a standardized 4-role pod (Country Inventory Lead ---> Warehouse Storekeeper ---> QA/Refurb Technician ---> Hub Dispatch Coordinator), certified via hands-on Odoo scanning tests, fire-safety drills, deputy cross-training, and audited monthly using 20-point Warehouse Compliance Scorecard.
+---
 
-## 11. S&OP Alignment, Team Operating Cadence & Odoo Change-Control Governance
-* **Weekly / Bi-Weekly S&OP Alignment Cadence:** Head of Logistics chairs a structured S&OP review with Commercial, Supply Chain Procurement, and Finance to lock rolling 12-week hub rollout forecasts, optimize multi-country FCL container consolidation/ MOQs, and approve any air-vs-sea expedite trade-offs.
-* **Multi-Country Warehouse Leadership Rhythm:** Structured cadence keeping every hub aligned:
-  * **Daily (15 Mins):** Country Warehouse Supervisors lead shift stand-ups reviewing inbound dock-to-stock SLAs, scheduled hub dispatches, and RMA repair queues.
-  * **Weekly (30 Mins):** Head of Logistics chairs a cross-country operational review tracking 5 Core KPIs (Demand Forecast Accuracy, Hub Stockout Rate, Cycle Count Accuracy, RMA Repair Turnaround Speed, and Port/ Lead-Time Delays).
-* **Odoo Business Ownership & Change-Control Governance:** As business owner of Odoo inventory workflows, no ad-hoc changes may be made to product categories, valuation methods (AVCO vs. FIFO), scrap reasons, or warehouse location hierarchies without joint sign-off from Logistics, Technical, and Finance,.
+## 10. Import Corridor Control (`MPCN`), Customs & Capacity Gatekeeping
+* **Direct Import Control with MPCN (China):** Transition import execution from passive third-party reliance (**BDP**) toward active direct management alongside MOPO's China subsidiary (**MPCN**)—enforcing pre-shipment container loading inspections, FCL container optimization, and milestone tracking from China port departure to warehouse arrival.
+* **Multi-Country Port Corridors & 14–21 Day Pre-Arrival Filing:** Submit all customs paperwork (`Form M/SONCAP` for Nigeria; `BESC/FERI` and duty exemptions for DRC) **14–21 days before vessel arrival** across MOPO's core entry corridors:
+  * **DRC West (Kinshasa):** China ➔ **Pointe-Noire (Congo-Brazzaville)** ➔ feeder vessel to **Matadi** ➔ inland haulage to **Kinshasa** *(75–85 day total lead time)*.
+  * **DRC South-East (Lubumbashi):** China ➔ **Dar es Salaam (Tanzania)** ➔ Southern/Central transit corridor to **Lubumbashi** *(70–80 day total lead time; benchmarked closely for fuel/corridor cost efficiency)*.
+  * **West Africa:** **Lagos (Apapa/Onne)** *(65–75 days, factoring port congestion)*, **Monrovia** *(60–65 days)*, and **Freetown** *(60–65 days)*.
+* **Destination Capacity & JIT Window:** Verify physical floor space, racking, and charging readiness before releasing rollout kits; target port arrival **14–21 days prior** to installation `Need-By Date` to avoid demurrage while preserving 180-day battery shelf life.
+* **48-Hour Install-Site Surplus Return:** Unused mounting hardware, cables, or uncommissioned chargers from new hub launches must be returned and scanned back into Central Warehouse stock within **48 hours** of site sign-off.
+
+---
+
+## 11. S&OP Alignment, Floor Coaching Cadence & Odoo Change Control
+* **Weekly / Bi-Weekly S&OP Cadence:** Joint alignment between Rollout/Commercial, Demand Planning, **MPCN Procurement**, and Finance to lock rolling 12-week rollout schedules, FCL container consolidations, and air-vs-sea expedite decisions.
+* **Hands-On Floor Coaching Rhythm:** Country Warehouse Supervisors lead **daily 15-minute stand-ups**; Head of Logistics leads **weekly 30-minute 5-KPI reviews** *(demand accuracy, hub stockouts, count accuracy, quarantine/discharge turnaround, and corridor lead-time adherence)* and **monthly 20-point compliance audits**, scaling new markets via a standardized **4-role launch pod** (*Country Inventory Lead, Storekeeper, Safety/Diagnostics Tech, Hub Dispatch Coordinator*).
+* **Odoo Change-Control Governance:** No changes to Odoo product categories, valuation methods (`AVCO`), scrap/recycling reasons, or warehouse location hierarchies may be deployed to production without joint sign-off from **Logistics, Engineering, and Finance** and staging sandbox verification.
