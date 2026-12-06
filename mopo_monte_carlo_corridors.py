@@ -81,7 +81,3 @@ print(df_risk.to_string(index=False))
 eng = create_engine("postgresql+psycopg2://odoo:odoopwd@localhost:5432/metas-traders.odoo.com")
 df_risk.to_sql("mopo_corridor_monte_carlo_risk", eng, if_exists="replace", index=False)
 print("\nUpdated table 'mopo_corridor_monte_carlo_risk' in PostgreSQL for Metabase!")
-
-git add mopo_monte_carlo_corridors.py
-git commit -m "Upgrade to 4-leg vectorized Monte Carlo corridor model with Tesla T4 CUDA benchmark"
-git push
