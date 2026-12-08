@@ -15,7 +15,7 @@
 
 Scaling high-velocity battery-swapping operations across multiple African markets requires tight alignment between **physical warehouse discipline**, **unique serial traceability in Odoo**, **forward-looking rollout demand planning**, and **month-end financial accuracy**.
 
-This end-to-end operating model connects five core pillars:
+This end-to-end operating model connects six core pillars:
 
 1. **Serialized ERP Control & Inventory Audit:**
    * Models 4 regional central warehouses (`NG-WH`, `DRC-WH`, `LR-WH`, `SL-WH`), 13 internal storage locations (Field Swap Hubs + Refurbishment & Faulty bays), and 4 unique-serial-tracked hardware SKUs (`MOPO50`, `MOPOMax`, `Swap Charger`, `Solar Hub Kit`).
@@ -62,3 +62,12 @@ To support high-scale fleet telemetry and port-corridor risk modeling without re
 * **LiFePO4 Fleet State-of-Health (`SoH`) & Proactive Recall Scorer (`mopo_battery_soh_predictor.py`):** Evaluates **100,000+ active batteries** across charge cycles, regional ambient thermal load, voltage sag, and deep-discharge events to flag packs (`0.26%–0.70%` monthly recall rate) for **proactive Monday–Friday milk-run backhaul** into Zone D before field failure (`mopo_battery_soh_fleet_health`).
 * **Verified Hardware Benchmark (`NVIDIA Tesla T4 • CUDA 13.0`):** Benchmarked across **200,000,000 stochastic leg draws** (`4,230.7 ms` CPU vs. `932.4 ms` CUDA GPU — **4.5x end-to-end speedup**).
 
+## 6. Country Director Live Inventory Control Tower (Odoo Online ➔ Python ➔ PostgreSQL ➔ Metabase)
+
+**Plain-Language Guide:** [MOPO Country Director Live Inventory Control Tower](./LIVE_CONTROL_TOWER_GUIDE.md)
+
+To give Country Directors and Area Managers in Nigeria, DRC, Liberia, and Sierra Leone instant visibility without extra ERP seat licenses, the repository includes an automated live reporting pipeline (sync_odoo_to_metabase.py -> PostgreSQL -> open-source Metabase):
+
+* **3-Second Live Odoo XML-RPC Sync:** Automatically extracts serialized stock balances, storage locations, and replenishment alerts from Odoo Online into a clean PostgreSQL reporting layer (designed to run on a 15-minute schedule).
+* **One-Screen Field & Executive Visibility:** Displays live stock by Country & Hub, Swap Hub Monday–Friday replenishment and backhaul watchlists, the 12-week China (MPCN) rollout and CapEx forecast, and month-end physical-to-finance serial reconciliation checks.
+* **Zero Extra Software Licensing:** Built entirely on open-source **PostgreSQL** and **Metabase**, giving field leaders mobile and desktop visibility with zero recurring per-user license fees.
